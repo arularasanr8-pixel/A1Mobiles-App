@@ -1,0 +1,529 @@
+{
+  "entities": {
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Represents a sales or repair transaction",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "date": { "type": "string" },
+        "model": { "type": "string" },
+        "category": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerMobile": { "type": "string" },
+        "price": { "type": "number" },
+        "paymentMode": { "type": "string" },
+        "branch": { "type": "string" },
+        "staffId": { "type": "string" },
+        "staffName": { "type": "string" },
+        "status": { "type": "string" },
+        "accessoryQty": { "type": "number" },
+        "receivedDateTime": { "type": "string" },
+        "inspectionDateTime": { "type": "string" },
+        "lastStatusUpdateDateTime": { "type": "string" },
+        "readyDateTime": { "type": "string" },
+        "deliveredDateTime": { "type": "string" }
+      },
+      "required": ["id", "date", "model", "category", "customerName", "customerMobile", "price", "paymentMode", "branch", "staffId", "staffName"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Represents a mobile phone or accessory in stock",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "brand": { "type": "string" },
+        "price": { "type": "number" },
+        "stock": { "type": "number" }
+      },
+      "required": ["id", "name", "category", "brand", "price", "stock"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Represents a customer profile",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "spent": { "type": "number" },
+        "status": { "type": "string" },
+        "initials": { "type": "string" },
+        "color": { "type": "string" }
+      },
+      "required": ["id", "name", "phone", "email", "spent", "status", "initials", "color"]
+    },
+    "Target": {
+      "title": "Target",
+      "description": "Represents the daily sales target set by the user",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "date": { "type": "string" },
+        "target": { "type": "number" }
+      },
+      "required": ["id", "date", "target"]
+    },
+    "Attendance": {
+      "title": "Attendance",
+      "description": "Represents an employee's daily attendance record",
+      "type": "object",
+      "properties": {
+        "employeeId": { "type": "string" },
+        "employeeName": { "type": "string" },
+        "branch": { "type": "string" },
+        "date": { "type": "string" },
+        "checkIn": { "type": "string" },
+        "checkOut": { "type": "string" },
+        "checkInTimestamp": { "type": "number" },
+        "checkOutTimestamp": { "type": "number" },
+        "durationMins": { "type": "number" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["employeeId", "employeeName", "branch", "date", "status", "durationMins"]
+    },
+    "User": {
+      "title": "User",
+      "description": "Represents a staff or admin user profile",
+      "type": "object",
+      "properties": {
+        "staffId": { "type": "string" },
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "branch": { "type": "string" },
+        "branchId": { "type": "string" },
+        "mobile": { "type": "string" },
+        "password": { "type": "string" },
+        "status": { "type": "boolean" },
+        "fcmToken": { "type": "string" },
+        "deviceName": { "type": "string" },
+        "lastUpdated": { "type": "number" }
+      },
+      "required": ["staffId", "name", "role", "branch", "mobile", "password", "status"]
+    },
+    "NeedRequest": {
+      "title": "NeedRequest",
+      "description": "Represents a branch purchase request or need",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "status": { "type": "string" },
+        "requestedBy": { "type": "string" },
+        "date": { "type": "string" },
+        "itemsCount": { "type": "number" },
+        "totalEstCost": { "type": "number" },
+        "branch": { "type": "string" },
+        "items": { "type": "array" },
+        "photos": { "type": "array" },
+        "imageUrl": { "type": "string" },
+        "vendorPreference": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "receivedOn": { "type": "string" },
+        "reason": { "type": "string" }
+      },
+      "required": ["id", "status", "requestedBy", "date", "itemsCount", "totalEstCost", "branch", "items"]
+    },
+    "TeamChat": {
+      "title": "TeamChat",
+      "description": "Represents a message sent to the shared team chat room",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "branch": { "type": "string" },
+        "profilePhoto": { "type": "string" },
+        "message": { "type": "string" },
+        "timestamp": { "type": "object" },
+        "date": { "type": "string" },
+        "time": { "type": "string" },
+        "seenBy": { "type": "array" },
+        "isPinned": { "type": "boolean" }
+      },
+      "required": ["senderId", "senderName", "branch", "profilePhoto", "message", "date", "time", "seenBy"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Represents a company announcement bulletin from an Admin",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "number" },
+        "isPinned": { "type": "boolean" }
+      },
+      "required": ["title", "description", "createdBy", "createdAt", "isPinned"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "Represents an action item or task assigned to a team member by an Admin",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "assignedTo": { "type": "string" },
+        "priority": { "type": "string" },
+        "status": { "type": "string" },
+        "dueDate": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["title", "assignedTo", "priority", "status", "createdBy", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Represents an ERP notification card",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "category": { "type": "string" },
+        "type": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "body": { "type": "string" },
+        "createdAt": { "type": "number" },
+        "date": { "type": "string" },
+        "time": { "type": "string" },
+        "branch": { "type": "string" },
+        "branchId": { "type": "string" },
+        "role": { "type": "string" },
+        "readBy": { "type": "array" },
+        "deletedBy": { "type": "array" },
+        "pageId": { "type": "string" },
+        "referenceId": { "type": "string" }
+      },
+      "required": ["id", "title", "createdAt", "readBy", "deletedBy"]
+    },
+    "PaymentTransaction": {
+      "title": "PaymentTransaction",
+      "description": "Represents a partial payment or balance collection against an invoice/job sheet",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "transactionId": { "type": "string" },
+        "invoiceNo": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerMobile": { "type": "string" },
+        "amount": { "type": "number" },
+        "paymentMode": { "type": "string" },
+        "date": { "type": "string" },
+        "remarks": { "type": "string" },
+        "receivedBy": { "type": "string" },
+        "receivedByName": { "type": "string" },
+        "category": { "type": "string" },
+        "branch": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "transactionId", "amount", "paymentMode", "date", "receivedBy"]
+    },
+    "AppConfigVersion": {
+      "title": "AppConfigVersion",
+      "description": "App version configuration for smart in-app APK update management",
+      "type": "object",
+      "properties": {
+        "latestVersion": { "type": "string" },
+        "latestVersionCode": { "type": "number" },
+        "apkDownloadUrl": { "type": "string" },
+        "releaseNotes": { "type": "array" },
+        "forceUpdate": { "type": "boolean" },
+        "updatedAt": { "type": "string" },
+        "versionCode": { "type": "number" },
+        "versionName": { "type": "string" },
+        "apkUrl": { "type": "string" }
+      },
+      "required": ["latestVersion", "latestVersionCode", "apkDownloadUrl", "releaseNotes", "forceUpdate", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable admin data management audit log entry",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "action": { "type": "string" },
+        "adminId": { "type": "string" },
+        "adminUid": { "type": "string" },
+        "adminName": { "type": "string" },
+        "selectedCategory": { "type": "string" },
+        "categoryLabel": { "type": "string" },
+        "deletedRecordCount": { "type": "number" },
+        "restoredRecordCount": { "type": "number" },
+        "backupVerifiedId": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "createdAt": { "type": "object" }
+      },
+      "required": ["id", "action", "adminId", "adminUid", "selectedCategory", "deletedRecordCount", "timestamp"]
+    },
+    "DataBackup": {
+      "title": "DataBackup",
+      "description": "Immutable metadata receipt for a verified data backup",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "backupId": { "type": "string" },
+        "adminId": { "type": "string" },
+        "adminUid": { "type": "string" },
+        "adminName": { "type": "string" },
+        "categories": { "type": "array" },
+        "totalRecords": { "type": "number" },
+        "checksum": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "createdAt": { "type": "object" }
+      },
+      "required": ["id", "backupId", "adminId", "adminUid", "categories", "totalRecords", "checksum", "timestamp"]
+    },
+    "LeaveRequest": {
+      "title": "LeaveRequest",
+      "description": "Represents a staff leave or attendance approval request reviewed by an Admin",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "requestType": { "type": "string" },
+        "employeeId": { "type": "string" },
+        "staffId": { "type": "string" },
+        "userId": { "type": "string" },
+        "employeeName": { "type": "string" },
+        "branch": { "type": "string" },
+        "date": { "type": "string" },
+        "dayName": { "type": "string" },
+        "attendanceDocId": { "type": "string" },
+        "leaveType": { "type": "string" },
+        "reason": { "type": "string" },
+        "leaveReason": { "type": "string" },
+        "requestedStatus": { "type": "string" },
+        "status": { "type": "string" },
+        "reviewedBy": { "type": "string" },
+        "reviewedByName": { "type": "string" },
+        "reviewedAt": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "createdAtMs": { "type": "number" }
+      },
+      "required": ["id", "requestType", "employeeId", "staffId", "employeeName", "branch", "date", "status", "createdAt"]
+    },
+    "ReturnRecord": {
+      "title": "ReturnRecord",
+      "description": "Represents a sales return or product exchange record with stock re-count and daily sales deduction tracking",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "returnId": { "type": "string" },
+        "originalInvoiceNo": { "type": "string" },
+        "transactionId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerMobile": { "type": "string" },
+        "returnType": { "type": "string" },
+        "returnedItems": { "type": "array" },
+        "refundAmount": { "type": "number" },
+        "returnReason": { "type": "string" },
+        "refundMethod": { "type": "string" },
+        "staffName": { "type": "string" },
+        "staffId": { "type": "string" },
+        "branch": { "type": "string" },
+        "returnDate": { "type": "string" },
+        "returnDateISO": { "type": "string" },
+        "status": { "type": "string" },
+        "stockRestored": { "type": "boolean" },
+        "restoredStockQty": { "type": "number" },
+        "exchangeNewInvoiceNo": { "type": "string" },
+        "replacementItems": { "type": "array" },
+        "exchangeDifference": { "type": "number" },
+        "exchangePaymentMode": { "type": "string" },
+        "stockDisposition": { "type": "string", "enum": ["resellable", "defective"] },
+        "defectiveBinQty": { "type": "number" },
+        "defectiveSupplierName": { "type": "string", "maxLength": 80 },
+        "createdAtMs": { "type": "number" }
+      },
+      "required": ["id", "returnId", "originalInvoiceNo", "transactionId", "returnType", "returnedItems", "refundAmount", "returnReason", "refundMethod", "branch", "returnDate", "returnDateISO", "status"]
+    },
+    "DefectiveStockItem": {
+      "title": "DefectiveStockItem",
+      "description": "Represents a faulty or damaged returned product quarantined out of sellable stock for supplier replacement tracking",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "returnId": { "type": "string", "maxLength": 64 },
+        "originalInvoiceNo": { "type": "string", "maxLength": 64 },
+        "productId": { "type": "string", "maxLength": 128 },
+        "productName": { "type": "string", "maxLength": 160 },
+        "brand": { "type": "string", "maxLength": 80 },
+        "category": { "type": "string", "maxLength": 64 },
+        "quantity": { "type": "number" },
+        "unitPrice": { "type": "number" },
+        "totalValue": { "type": "number" },
+        "supplierName": { "type": "string", "maxLength": 80 },
+        "customerName": { "type": "string", "maxLength": 80 },
+        "customerMobile": { "type": "string", "maxLength": 32 },
+        "defectReason": { "type": "string", "maxLength": 250 },
+        "branch": { "type": "string", "maxLength": 32 },
+        "returnDateISO": { "type": "string", "maxLength": 16 },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Pending Supplier Return",
+            "Sent to Supplier",
+            "Replaced & Restocked",
+            "Supplier Credit",
+            "Scrapped"
+          ]
+        },
+        "restockedOnReplacement": { "type": "boolean" },
+        "supplierNotes": { "type": "string", "maxLength": 250 },
+        "sentToSupplierAt": { "type": "string", "maxLength": 64 },
+        "resolvedAt": { "type": "string", "maxLength": 64 },
+        "resolvedByName": { "type": "string", "maxLength": 80 },
+        "loggedById": { "type": "string", "maxLength": 64 },
+        "loggedByName": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "createdAtMs": { "type": "number" }
+      },
+      "required": ["id", "returnId", "originalInvoiceNo", "productName", "quantity", "totalValue", "defectReason", "branch", "returnDateISO", "status", "loggedById", "loggedByName", "createdAt"]
+    },
+    "ShopExpense": {
+      "title": "ShopExpense",
+      "description": "Represents a daily shop expense paid via Cash or UPI for Day-End Cash Closing",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "dateISO": { "type": "string", "maxLength": 16 },
+        "branch": { "type": "string", "maxLength": 32 },
+        "category": { "type": "string", "maxLength": 64 },
+        "title": { "type": "string", "maxLength": 120 },
+        "amount": { "type": "number" },
+        "paymentMode": { "type": "string", "enum": ["Cash", "UPI"] },
+        "staffId": { "type": "string", "maxLength": 64 },
+        "staffName": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "createdAtMs": { "type": "number" },
+        "isDeleted": { "type": "boolean" }
+      },
+      "required": ["id", "dateISO", "branch", "category", "title", "amount", "paymentMode", "staffId", "staffName", "createdAt"]
+    },
+    "DayClosingRecord": {
+      "title": "DayClosingRecord",
+      "description": "Represents a daily Cash vs. UPI closing tally record for a shop branch",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "dateISO": { "type": "string", "maxLength": 16 },
+        "branch": { "type": "string", "maxLength": 32 },
+        "openingCash": { "type": "number" },
+        "salesCash": { "type": "number" },
+        "salesUpi": { "type": "number" },
+        "salesCard": { "type": "number" },
+        "serviceCash": { "type": "number" },
+        "serviceUpi": { "type": "number" },
+        "serviceCard": { "type": "number" },
+        "balanceCash": { "type": "number" },
+        "balanceUpi": { "type": "number" },
+        "balanceCard": { "type": "number" },
+        "cashRefunds": { "type": "number" },
+        "upiRefunds": { "type": "number" },
+        "cashExpenses": { "type": "number" },
+        "upiExpenses": { "type": "number" },
+        "expectedCash": { "type": "number" },
+        "actualCash": { "type": "number" },
+        "cashDifference": { "type": "number" },
+        "netUpi": { "type": "number" },
+        "netCard": { "type": "number" },
+        "totalNetCollection": { "type": "number" },
+        "ownerHandoverCash": { "type": "number" },
+        "nextDayCarryForward": { "type": "number" },
+        "denominations": { "type": "object" },
+        "notes": { "type": "string", "maxLength": 300 },
+        "status": { "type": "string", "enum": ["Matched", "Excess", "Shortage"] },
+        "closedById": { "type": "string", "maxLength": 64 },
+        "closedByName": { "type": "string", "maxLength": 80 },
+        "closedAt": { "type": "string", "maxLength": 64 },
+        "closedAtMs": { "type": "number" }
+      },
+      "required": ["id", "dateISO", "branch", "openingCash", "expectedCash", "actualCash", "cashDifference", "netUpi", "status", "closedById", "closedByName", "closedAt"]
+    }
+  },
+  "firestore": {
+    "users": {
+      "schema": "User",
+      "description": "Store user profiles for authentication and authorization"
+    },
+    "transactions": {
+      "schema": "Transaction",
+      "description": "Store all sales and repair transactions"
+    },
+    "returns": {
+      "schema": "ReturnRecord",
+      "description": "Store all sales returns and product exchanges with stock re-count and daily sales deduction records"
+    },
+    "defective_stock": {
+      "schema": "DefectiveStockItem",
+      "description": "Store faulty or damaged returned products quarantined out of sellable stock for supplier replacement tracking"
+    },
+    "expenses": {
+      "schema": "ShopExpense",
+      "description": "Store daily shop expenses paid in Cash or UPI for Day-End Cash Closing"
+    },
+    "day_closings": {
+      "schema": "DayClosingRecord",
+      "description": "Store daily Cash vs. UPI closing tally records per branch"
+    },
+    "products": {
+      "schema": "Product",
+      "description": "Store stock details"
+    },
+    "customers": {
+      "schema": "Customer",
+      "description": "Store customer information"
+    },
+    "targets": {
+      "schema": "Target",
+      "description": "Store daily sales targets"
+    },
+    "attendance": {
+      "schema": "Attendance",
+      "description": "Store employee attendance records"
+    },
+    "leave_requests": {
+      "schema": "LeaveRequest",
+      "description": "Store staff leave and attendance approval requests for Admin review"
+    },
+    "needs": {
+      "schema": "NeedRequest",
+      "description": "Store purchase and stock need requests"
+    },
+    "team_chat": {
+      "schema": "TeamChat",
+      "description": "Store real-time team chat room messages"
+    },
+    "announcements": {
+      "schema": "Announcement",
+      "description": "Store company announcement bulletins"
+    },
+    "tasks": {
+      "schema": "Task",
+      "description": "Store daily team tasks assigned by Admins"
+    },
+    "notifications": {
+      "schema": "Notification",
+      "description": "Store real-time notifications for staff and admins"
+    },
+    "payment_transactions": {
+      "schema": "PaymentTransaction",
+      "description": "Store all partial payment and balance collection receipts"
+    },
+    "app_config": {
+      "schema": "AppConfigVersion",
+      "description": "Store app version configuration for in-app updates"
+    },
+    "audit_logs": {
+      "schema": "AuditLog",
+      "description": "Store immutable admin data management audit logs"
+    },
+    "data_backups": {
+      "schema": "DataBackup",
+      "description": "Store verified data backup receipts"
+    }
+  }
+}

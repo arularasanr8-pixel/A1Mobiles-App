@@ -1,0 +1,21 @@
+{
+	"appId": "com.a1mobilesv3.aiapp",
+	"appName": "A1 MOBILES",
+	"webDir": "dist",
+	"server": {
+		"androidScheme": "https"
+	},
+	"plugins": {
+		"PushNotifications": {
+			"presentationOptions": [
+				"badge",
+				"sound",
+				"alert"
+			]
+		},
+		"SystemBars": {
+			"insetsHandling": "css",
+			"style": "LIGHT"
+		}
+	}
+}

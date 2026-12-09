@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- App private cache directory where APKs are securely stored -->
+    <cache-path name="apk_cache" path="updates/" />
+    <cache-path name="default_cache" path="." />
+    <!-- External files dir if needed -->
+    <external-cache-path name="external_cache" path="updates/" />
+    <files-path name="internal_files" path="updates/" />
+    <files-path name="all_internal_files" path="." />
+    <!-- Public & app-scoped Downloads directories for PDF, Excel, CSV and Invoice exports -->
+    <external-path name="external_downloads" path="Download/" />
+    <external-path name="external_root" path="." />
+    <external-files-path name="external_files_downloads" path="Download/" />
+    <external-files-path name="external_files_root" path="." />
+</paths>

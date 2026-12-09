@@ -1,0 +1,320 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isAdminUserDoc(docId) {
+      let docPath = /databases/$(database)/documents/users/$(docId);
+      return exists(docPath)
+        && 'uid' in get(docPath).data
+        && get(docPath).data.uid == request.auth.uid
+        && 'role' in get(docPath).data
+        && get(docPath).data.role == 'admin'
+        && 'status' in get(docPath).data
+        && get(docPath).data.status == true;
+    }
+
+    // Server-side Admin verification: requires Firebase Auth session AND verified admin role & UID in Firestore
+    function isVerifiedAdmin() {
+      return isSignedIn() && (
+        isAdminUserDoc('ADM001') ||
+        isAdminUserDoc('ADMIN001') ||
+        (
+          !exists(/databases/$(database)/documents/users/ADM001) &&
+          !exists(/databases/$(database)/documents/users/ADMIN001) &&
+          request.auth.token.email in ['adm001@a1mobiles.com', 'admin001@a1mobiles.com']
+        )
+      );
+    }
+
+    function isValidAuditLog(data) {
+      return data.keys().hasAll([
+          'id',
+          'action',
+          'adminId',
+          'adminUid',
+          'selectedCategory',
+          'deletedRecordCount',
+          'timestamp'
+        ])
+        && data.id is string && data.id.size() > 0 && data.id.size() <= 128
+        && data.action in ['CLEAR_DATA', 'BACKUP_DATA', 'RESTORE_DATA']
+        && data.adminId is string && data.adminId.size() > 0 && data.adminId.size() <= 64
+        && data.adminUid == request.auth.uid
+        && data.selectedCategory is string && data.selectedCategory.size() > 0 && data.selectedCategory.size() <= 128
+        && data.deletedRecordCount is number && data.deletedRecordCount >= 0
+        && data.timestamp is string && data.timestamp.size() > 0 && data.timestamp.size() <= 64;
+    }
+
+    function isValidDataBackup(data) {
+      return data.keys().hasAll([
+          'id',
+          'backupId',
+          'adminId',
+          'adminUid',
+          'categories',
+          'totalRecords',
+          'checksum',
+          'timestamp'
+        ])
+        && data.id is string && data.id.size() > 0 && data.id.size() <= 128
+        && data.backupId is string && data.backupId.size() > 0 && data.backupId.size() <= 128
+        && data.adminId is string && data.adminId.size() > 0 && data.adminId.size() <= 64
+        && data.adminUid == request.auth.uid
+        && data.categories is list && data.categories.size() > 0 && data.categories.size() <= 10
+        && data.totalRecords is number && data.totalRecords >= 0
+        && data.checksum is string && data.checksum.size() >= 16 && data.checksum.size() <= 128
+        && data.timestamp is string && data.timestamp.size() > 0 && data.timestamp.size() <= 64;
+    }
+
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Users Collection (Protected: never deletable via client/Clear Data)
+    match /users/{userId} {
+      allow read, create, update: if isSignedIn();
+      allow delete: if false;
+    }
+
+    // App Config Collection (Protected: branch settings & app config never deletable)
+    match /app_config/{configId} {
+      allow read: if true;
+      allow create, update: if isSignedIn();
+      allow delete: if false;
+    }
+
+    // Targets Collection (Protected config)
+    match /targets/{targetId} {
+      allow read, create, update: if isSignedIn();
+      allow delete: if false;
+    }
+
+    // Immutable Admin Audit Logs Collection
+    match /audit_logs/{logId} {
+      allow get, list: if isVerifiedAdmin();
+      allow create: if isVerifiedAdmin() && isValidId(logId) && isValidAuditLog(request.resource.data);
+      allow update, delete: if false;
+    }
+
+    // Immutable Data Backup Receipts Collection
+    match /data_backups/{backupId} {
+      allow get, list: if isVerifiedAdmin();
+      allow create: if isVerifiedAdmin() && isValidId(backupId) && isValidDataBackup(request.resource.data);
+      allow update, delete: if false;
+    }
+
+    // Transactions Collection (Public read preserved for shared invoices/job sheets)
+    match /transactions/{transactionId} {
+      allow read: if true;
+      allow create, update, delete: if isSignedIn();
+    }
+    match /transactions/{transactionId}/{document=**} {
+      allow read: if true;
+      allow create, update, delete: if isSignedIn();
+    }
+
+    // Sales Collection
+    match /sales/{saleId} {
+      allow read, create, update, delete: if isSignedIn();
+    }
+    match /sales/{saleId}/{document=**} {
+      allow read, create, update, delete: if isSignedIn();
+    }
+
+    // Services & Service Jobs Collections (Admin-only delete)
+    match /services/{serviceId} {
+      allow read, create, update: if isSignedIn();
+      allow delete: if isVerifiedAdmin();
+    }
+    match /services/{serviceId}/{document=**} {
+      allow read, create, update: if isSignedIn();
+      allow delete: if isVerifiedAdmin();
+    }
+
+    match /service_jobs/{jobId} {
+      allow read: if true;
+      allow create, update: if isSignedIn();
+      allow delete: if isVerifiedAdmin();
+    }
+    match /service_jobs/{jobId}/{document=**} {
+      allow read: if true;
+      allow create, update: if isSignedIn();
+      allow delete: if isVerifiedAdmin();
+    }
+
+    // Stock & Products Collection (Admin-only delete)
+    match /products/{productId} {
+      allow read, create, update: if isSignedIn();
+      allow delete: if isVerifiedAdmin();
+    }
+    match /products/{productId}/{document=**} {
+      allow read, create, update: if isSignedIn();
+      allow delete: if isVerifiedAdmin();
+    }
+
+    match /stock/{stockId} {
+      allow read, create, update: if isSignedIn();
+      allow delete: if isVerifiedAdmin();
+    }
+    match /stock/{stockId}/{document=**} {
+      allow read, create, update: if isSignedIn();
+      allow delete: if isVerifiedAdmin();
+    }
+
+    // Expenses Collection
+    match /expenses/{expenseId} {
+      allow read, create, update: if isSignedIn();
+      allow delete: if isVerifiedAdmin();
+    }
+
+    // Day-End Cash Closing Collection (Cash vs. UPI Tally; Admin-only delete)
+    match /day_closings/{closingId} {
+      allow read: if isSignedIn();
+      allow create, update: if isSignedIn()
+        && isValidId(closingId)
+        && request.resource.data.keys().hasAll([
+          'id', 'dateISO', 'branch', 'openingCash', 'expectedCash',
+          'actualCash', 'cashDifference', 'netUpi', 'status',
+          'closedById', 'closedByName', 'closedAt'
+        ])
+        && request.resource.data.id is string && request.resource.data.id.size() > 0 && request.resource.data.id.size() <= 128
+        && request.resource.data.dateISO is string && request.resource.data.dateISO.size() == 10
+        && request.resource.data.branch is string && request.resource.data.branch.size() > 0 && request.resource.data.branch.size() <= 32
+        && request.resource.data.openingCash is number
+        && request.resource.data.expectedCash is number
+        && request.resource.data.actualCash is number
+        && request.resource.data.cashDifference is number
+        && request.resource.data.netUpi is number
+        && request.resource.data.status in ['Matched', 'Excess', 'Shortage']
+        && request.resource.data.closedById is string && request.resource.data.closedById.size() > 0 && request.resource.data.closedById.size() <= 64
+        && request.resource.data.closedByName is string && request.resource.data.closedByName.size() > 0 && request.resource.data.closedByName.size() <= 80
+        && request.resource.data.closedAt is string && request.resource.data.closedAt.size() > 0 && request.resource.data.closedAt.size() <= 64;
+      allow delete: if isVerifiedAdmin();
+    }
+
+    // Customers Collection (Admin-only delete)
+    match /customers/{customerId} {
+      allow read, create, update: if isSignedIn();
+      allow delete: if isVerifiedAdmin();
+    }
+
+    // Returns Collection (Admin-only delete)
+    match /returns/{returnId} {
+      allow read, create, update: if isSignedIn();
+      allow delete: if isVerifiedAdmin();
+    }
+
+    // Defective / Damaged Return Stock Bin (Supplier Replacement Tracking; Admin-only delete)
+    match /defective_stock/{defectiveId} {
+      allow read: if isSignedIn();
+      allow create, update: if isSignedIn()
+        && isValidId(defectiveId)
+        && request.resource.data.keys().hasAll([
+          'id', 'returnId', 'originalInvoiceNo', 'productName', 'quantity',
+          'totalValue', 'defectReason', 'branch', 'returnDateISO', 'status',
+          'loggedById', 'loggedByName', 'createdAt'
+        ])
+        && request.resource.data.id is string && request.resource.data.id.size() > 0 && request.resource.data.id.size() <= 128
+        && request.resource.data.returnId is string && request.resource.data.returnId.size() > 0 && request.resource.data.returnId.size() <= 64
+        && request.resource.data.productName is string && request.resource.data.productName.size() > 0 && request.resource.data.productName.size() <= 160
+        && request.resource.data.quantity is number && request.resource.data.quantity > 0
+        && request.resource.data.totalValue is number && request.resource.data.totalValue >= 0
+        && request.resource.data.branch is string && request.resource.data.branch.size() > 0 && request.resource.data.branch.size() <= 32
+        && request.resource.data.returnDateISO is string && request.resource.data.returnDateISO.size() == 10
+        && request.resource.data.status in [
+          'Pending Supplier Return',
+          'Sent to Supplier',
+          'Replaced & Restocked',
+          'Supplier Credit',
+          'Scrapped'
+        ];
+      allow delete: if isVerifiedAdmin();
+    }
+
+    // Payment Transactions Collection (Admin-only delete)
+    match /payment_transactions/{payId} {
+      allow read, create, update: if isSignedIn();
+      allow delete: if isVerifiedAdmin();
+    }
+
+    // Attendance Collection & Records
+    match /attendance/{attendanceId} {
+      allow read, create, update: if isSignedIn();
+      allow delete: if isVerifiedAdmin();
+    }
+
+    match /attendance_records/{attendanceId} {
+      allow read, create, update: if isSignedIn();
+      allow delete: if isVerifiedAdmin();
+    }
+
+    // Leave Requests Collections (Staff can cancel own leaves; Admin can bulk clear)
+    match /leave_requests/{requestId} {
+      allow read, write: if isSignedIn();
+    }
+
+    match /leaveRequests/{requestId} {
+      allow read, write: if isSignedIn();
+    }
+
+    // Notifications Collection
+    match /notifications/{notificationId} {
+      allow read, write: if isSignedIn();
+    }
+    match /notifications/{notificationId}/{document=**} {
+      allow read, write: if isSignedIn();
+    }
+
+    // Needs Collection
+    match /needs/{needId} {
+      allow read, write: if isSignedIn();
+    }
+
+    // Announcements Collection
+    match /announcements/{announcementId} {
+      allow read, write: if isSignedIn();
+    }
+
+    // Tasks Collection
+    match /tasks/{taskId} {
+      allow read, write: if isSignedIn();
+    }
+
+    // Team Chat Collection
+    match /team_chat/{chatId} {
+      allow read, write: if isSignedIn();
+    }
+
+    // Team Typing Collection
+    match /team_typing/{typingId} {
+      allow read, write: if isSignedIn();
+    }
+
+    // FCM Tokens Collection
+    match /fcm_tokens/{tokenId} {
+      allow read, write: if isSignedIn();
+    }
+
+    // Warranties Collection (Public read for warranty card QR links; Admin-only delete)
+    match /warranties/{warrantyId} {
+      allow read: if true;
+      allow create, update: if isSignedIn();
+      allow delete: if isVerifiedAdmin();
+    }
+
+    // Health check & connectivity test collection
+    match /test/{testId} {
+      allow read, write: if true;
+    }
+  }
+}

@@ -1,0 +1,605 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@400;500;600&display=swap');
+
+@font-face {
+  font-family: 'Stencilio';
+  src: url('/fonts/Stencilio-Demo.ttf') format('truetype'),
+       url('/Stencilio-Demo.ttf') format('truetype'),
+       url('/assets/.aistudio/Stencilio Demo-Demo.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'ZTNature-Bold';
+  src: url('/fonts/ZTNature-Bold.otf') format('opentype'),
+       url('/ZTNature-Bold.otf') format('opentype'),
+       url('/assets/.aistudio/ZTNature-Bold.otf') format('opentype'),
+       url('/assets/aistudio/ZTNature-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Chuck Noon';
+  src: url('/fonts/Chuck Noon.ttf') format('truetype'),
+       url('/fonts/ChuckNoon.ttf') format('truetype'),
+       url('/Chuck Noon.ttf') format('truetype'),
+       url('/ChuckNoon.ttf') format('truetype'),
+       url('/assets/.aistudio/Chuck Noon.ttf') format('truetype'),
+       url('/assets/aistudio/Chuck Noon.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", sans-serif;
+  --font-mono: "Manrope", sans-serif;
+  --font-stencilio: "Stencilio", "Oswald", monospace, sans-serif;
+  --font-ztnature: "ZTNature-Bold", "Manrope", sans-serif;
+  --font-chuck-noon: "Chuck Noon", "Manrope", sans-serif;
+}
+
+:root {
+  --app-font-scale: 1;
+  --text-xs: calc(0.75rem * var(--app-font-scale, 1));
+  --text-sm: calc(0.875rem * var(--app-font-scale, 1));
+  --text-base: calc(1rem * var(--app-font-scale, 1));
+  --text-lg: calc(1.125rem * var(--app-font-scale, 1));
+  --text-xl: calc(1.25rem * var(--app-font-scale, 1));
+  --text-2xl: calc(1.5rem * var(--app-font-scale, 1));
+  --text-3xl: calc(1.875rem * var(--app-font-scale, 1));
+  --text-4xl: calc(2.25rem * var(--app-font-scale, 1));
+  --text-5xl: calc(3rem * var(--app-font-scale, 1));
+  --app-safe-top: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px));
+  --app-safe-bottom: max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px));
+}
+
+@media screen {
+  body {
+    font-size: calc(16px * var(--app-font-scale, 1));
+  }
+}
+
+@media print {
+  :root {
+    --app-font-scale: 1 !important;
+  }
+}
+
+.font-stencilio {
+  font-family: 'Stencilio', 'Oswald', monospace, sans-serif !important;
+  letter-spacing: 0.06em;
+}
+
+.font-ztnature {
+  font-family: 'ZTNature-Bold', 'Manrope', sans-serif !important;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.font-chuck-noon {
+  font-family: 'Chuck Noon', 'Manrope', sans-serif !important;
+  letter-spacing: 0.04em;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  min-height: 100%;
+  height: auto;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  background: #FDF4F6;
+  background: linear-gradient(135deg, #FFF1F5 0%, #FFE5EE 50%, #FFF5F8 100%);
+  -webkit-overflow-scrolling: touch;
+}
+
+body {
+  min-height: 100%;
+  height: auto;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  overflow-y: visible;
+  margin: 0;
+  padding: 0;
+  background: #FDF4F6;
+  background: linear-gradient(135deg, #FFF1F5 0%, #FFE5EE 50%, #FFF5F8 100%);
+}
+
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  overflow-y: visible;
+  display: block;
+  background: #FDF4F6;
+  background: linear-gradient(135deg, #FFF1F5 0%, #FFE5EE 50%, #FFF5F8 100%);
+}
+
+/* App container background - Confined to 430px on large screens, full edge-to-edge on Android phones */
+.app-unified-bg {
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  max-width: 430px;
+  margin-left: auto;
+  margin-right: auto;
+  position: relative;
+  background-color: #FFF0F5;
+  background-image: url('/th_back.png');
+  background-position: center top;
+  background-size: cover;
+  background-repeat: no-repeat;
+  -webkit-overflow-scrolling: touch;
+  box-shadow: 0 0 50px rgba(255, 45, 85, 0.12), 0 10px 40px rgba(0, 0, 0, 0.08);
+  padding-top: var(--app-safe-top);
+}
+
+@media (max-width: 500px) {
+  .app-unified-bg,
+  .app-unified-bg::before {
+    max-width: 100% !important;
+    box-shadow: none !important;
+  }
+}
+
+/* Fixed hardware-accelerated wallpaper background layer strictly within the app container */
+.app-unified-bg::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 430px;
+  height: 100%;
+  height: 100dvh;
+  background-color: #FFF0F5;
+  background-image: url('/th_back.png');
+  background-position: center top;
+  background-size: cover;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Ensure nested containers inherit smoothly without duplicate overlays */
+.app-unified-bg .app-unified-bg {
+  box-shadow: none;
+  background: transparent;
+  padding-top: 0;
+}
+
+/* Global Android Safe-Area Bottom Bar padding */
+#global-bottom-bar-portal {
+  padding-bottom: max(0.5rem, var(--app-safe-bottom)) !important;
+}
+
+.app-unified-bg .app-unified-bg::before {
+  display: none;
+}
+
+.app-unified-bg > *:not(.fixed):not([class*="fixed"]):not([id*="fab-"]):not([id*="portal"]) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Google Gemini Flowing Animated Stroke Keyframes */
+@keyframes gemini-spin {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.animate-gemini-spin {
+  animation: gemini-spin 4s linear infinite;
+  will-change: transform;
+}
+
+/* Glassmorphism custom classes - Lightweight, 60fps high performance Glass UI */
+.liquid-glass-card,
+.glass-panel,
+.premium-glass-card,
+.glass-card {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px) saturate(140%);
+  -webkit-backdrop-filter: blur(6px) saturate(140%);
+  border: 1.5px solid var(--card-stroke-color, rgba(227, 6, 19, 0.25));
+  border-radius: 20px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03), 0 1px 3px rgba(0, 0, 0, 0.02);
+  position: relative;
+  contain: layout paint;
+}
+
+/* Corner stroke brackets - Top-Left & Bottom-Right matching accent strokes for all cards */
+.liquid-glass-card::before,
+.glass-panel::before,
+.premium-glass-card::before,
+.glass-card::before,
+.corner-stroke-card::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 16px;
+  height: 16px;
+  border-top: 2.5px solid var(--card-corner-stroke, #E30613);
+  border-left: 2.5px solid var(--card-corner-stroke, #E30613);
+  border-top-left-radius: inherit;
+  pointer-events: none;
+  opacity: 0.9;
+  z-index: 10;
+}
+
+.liquid-glass-card::after,
+.glass-panel::after,
+.premium-glass-card::after,
+.glass-card::after,
+.corner-stroke-card::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  right: -1px;
+  width: 16px;
+  height: 16px;
+  border-bottom: 2.5px solid var(--card-corner-stroke, #E30613);
+  border-right: 2.5px solid var(--card-corner-stroke, #E30613);
+  border-bottom-right-radius: inherit;
+  pointer-events: none;
+  opacity: 0.9;
+  z-index: 10;
+}
+
+/* Status-specific & theme-specific matching corner strokes */
+.card-status-pending,
+.card-stroke-pending {
+  --card-corner-stroke: #F59E0B !important;
+  --card-stroke-color: rgba(245, 158, 11, 0.5) !important;
+  border-color: rgba(245, 158, 11, 0.5) !important;
+}
+
+.card-status-inprogress,
+.card-stroke-inprogress {
+  --card-corner-stroke: #3B82F6 !important;
+  --card-stroke-color: rgba(59, 130, 246, 0.5) !important;
+  border-color: rgba(59, 130, 246, 0.5) !important;
+}
+
+.card-status-ready,
+.card-stroke-ready {
+  --card-corner-stroke: #A855F7 !important;
+  --card-stroke-color: rgba(168, 85, 247, 0.5) !important;
+  border-color: rgba(168, 85, 247, 0.5) !important;
+}
+
+.card-status-completed,
+.card-stroke-completed {
+  --card-corner-stroke: #10B981 !important;
+  --card-stroke-color: rgba(16, 185, 129, 0.5) !important;
+  border-color: rgba(16, 185, 129, 0.5) !important;
+}
+
+.card-status-failed,
+.card-stroke-failed {
+  --card-corner-stroke: #F43F5E !important;
+  --card-stroke-color: rgba(244, 63, 94, 0.5) !important;
+  border-color: rgba(244, 63, 94, 0.5) !important;
+}
+
+.card-status-returned,
+.card-stroke-returned {
+  --card-corner-stroke: #D97706 !important;
+  --card-stroke-color: rgba(217, 119, 6, 0.5) !important;
+  border-color: rgba(217, 119, 6, 0.5) !important;
+}
+
+.card-status-holded,
+.card-stroke-holded {
+  --card-corner-stroke: #7E22CE !important;
+  --card-stroke-color: rgba(126, 34, 206, 0.5) !important;
+  border-color: rgba(126, 34, 206, 0.5) !important;
+}
+
+.card-stroke-brand {
+  --card-corner-stroke: #E30613 !important;
+  --card-stroke-color: rgba(227, 6, 19, 0.35) !important;
+  border-color: rgba(227, 6, 19, 0.35) !important;
+}
+
+.card-stroke-amber {
+  --card-corner-stroke: #F59E0B !important;
+  --card-stroke-color: rgba(245, 158, 11, 0.5) !important;
+  border-color: rgba(245, 158, 11, 0.5) !important;
+}
+
+.card-stroke-emerald {
+  --card-corner-stroke: #10B981 !important;
+  --card-stroke-color: rgba(16, 185, 129, 0.5) !important;
+  border-color: rgba(16, 185, 129, 0.5) !important;
+}
+
+.card-stroke-blue {
+  --card-corner-stroke: #3B82F6 !important;
+  --card-stroke-color: rgba(59, 130, 246, 0.5) !important;
+  border-color: rgba(59, 130, 246, 0.5) !important;
+}
+
+.card-stroke-purple {
+  --card-corner-stroke: #A855F7 !important;
+  --card-stroke-color: rgba(168, 85, 247, 0.5) !important;
+  border-color: rgba(168, 85, 247, 0.5) !important;
+}
+
+.card-stroke-rose {
+  --card-corner-stroke: #F43F5E !important;
+  --card-stroke-color: rgba(244, 63, 94, 0.5) !important;
+  border-color: rgba(244, 63, 94, 0.5) !important;
+}
+
+.liquid-glass-card:hover,
+.glass-panel:hover,
+.premium-glass-card:hover,
+.glass-card:hover {
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+}
+
+.glass-card-red {
+  background: linear-gradient(135deg, rgba(211, 47, 47, 0.94) 0%, rgba(183, 28, 28, 0.96) 100%);
+  backdrop-filter: blur(6px) saturate(140%);
+  -webkit-backdrop-filter: blur(6px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 20px;
+  color: white;
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.35), 0 6px 20px rgba(211, 47, 47, 0.2);
+}
+
+.glass-modal {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(6px) saturate(140%);
+  -webkit-backdrop-filter: blur(6px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 1), 0 16px 36px rgba(0, 0, 0, 0.08);
+}
+
+.glass-bottom-sheet {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(6px) saturate(140%);
+  -webkit-backdrop-filter: blur(6px) saturate(140%);
+  border-top: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 1), 0 -8px 24px rgba(0, 0, 0, 0.06);
+}
+
+.glass-sphere {
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.2) 60%, rgba(255, 255, 255, 0) 100%);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.glass-sphere-glowing {
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.2) 50%, rgba(211, 47, 47, 0.04) 100%);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+/* Custom radial background grid */
+.grid-bg {
+  background-image: 
+    radial-gradient(rgba(0, 0, 0, 0.015) 1px, transparent 1px),
+    radial-gradient(rgba(0, 0, 0, 0.02) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+}
+
+/* Professional Print Styles for Invoice & Job Sheet */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+  body * {
+    visibility: hidden;
+  }
+  #invoice-print-area, #invoice-print-area *,
+  #job-sheet-print-area, #job-sheet-print-area *,
+  #report-print-area, #report-print-area *,
+  #sales-report-print-area, #sales-report-print-area *,
+  #service-report-print-area, #service-report-print-area *,
+  #premium-stock-report-sheet, #premium-stock-report-sheet * {
+    visibility: visible;
+    font-family: "Manrope", sans-serif !important;
+  }
+  #invoice-print-area, #job-sheet-print-area, #report-print-area, #sales-report-print-area, #service-report-print-area, #premium-stock-report-sheet {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 210mm;
+    height: auto !important;
+    min-height: 297mm;
+    border: none;
+    margin: 0;
+    padding: 12mm;
+    box-shadow: none;
+    font-family: "Manrope", sans-serif !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  #invoice-print-area.has-warranty, #job-sheet-print-area.has-warranty {
+    height: auto !important;
+    min-height: 297mm;
+  }
+  .print\:hidden {
+    display: none !important;
+  }
+}
+
+/* ==========================================
+   A1 MOBILES ERP - MANROPE UNIFIED TYPOGRAPHY & SMOOTH PERFORMANCE SYSTEM
+   ========================================== */
+
+body, html, #root, #app-root-container {
+  font-family: "Manrope", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+input, select, textarea, button, table, th, td, label {
+  font-family: "Manrope", sans-serif;
+}
+
+.font-mono {
+  font-family: "Manrope", sans-serif !important;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Enable hardware acceleration for smooth scrolling and animations */
+.gpu-accelerate {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+/* ==========================================
+   MOBILE PREVIEW AUTO-ZOOM AND RESPONSIVENESS
+   ========================================== */
+
+@media (max-width: 768px) {
+  .fixed.inset-0.overflow-y-auto:has(#invoice-print-area),
+  .fixed.inset-0.overflow-y-auto:has(#job-sheet-print-area),
+  .fixed.inset-0.overflow-y-auto:has(#sales-report-print-area),
+  .fixed.inset-0.overflow-y-auto:has(#service-report-print-area) {
+    display: block !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    padding: 1.5rem 0.75rem 4rem 0.75rem !important;
+    text-align: center !important;
+  }
+
+  .fixed.inset-0.overflow-y-auto:has(#invoice-print-area) > div:first-of-type,
+  .fixed.inset-0.overflow-y-auto:has(#job-sheet-print-area) > div:first-of-type,
+  .fixed.inset-0.overflow-y-auto:has(#sales-report-print-area) > div:first-of-type,
+  .fixed.inset-0.overflow-y-auto:has(#service-report-print-area) > div:first-of-type {
+    display: inline-flex !important;
+    margin: 0 auto 1rem auto !important;
+    text-align: left !important;
+  }
+
+  #invoice-print-area,
+  #job-sheet-print-area,
+  #sales-report-print-area,
+  #service-report-print-area {
+    display: inline-flex !important;
+    flex-direction: column !important;
+    text-align: left !important;
+    width: 210mm !important;
+    min-width: 210mm !important;
+    zoom: 0.44 !important;
+    margin: 0 auto !important;
+    border-radius: 12px !important;
+    border: 1px solid #e5e7eb !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08) !important;
+  }
+}
+
+@media (max-width: 480px) {
+  #invoice-print-area,
+  #job-sheet-print-area,
+  #sales-report-print-area,
+  #service-report-print-area {
+    zoom: 0.41 !important;
+  }
+}
+
+@media (max-width: 380px) {
+  #invoice-print-area,
+  #job-sheet-print-area,
+  #sales-report-print-area,
+  #service-report-print-area {
+    zoom: 0.36 !important;
+  }
+}
+
+/* Report Table Styling - Tally/Zoho/Busy Accounting Grade */
+.report-table {
+  table-layout: fixed !important;
+  width: 100% !important;
+  border-collapse: collapse !important;
+}
+
+.report-table thead {
+  display: table-header-group;
+}
+
+.report-table tbody tr {
+  page-break-inside: avoid !important;
+  break-inside: avoid !important;
+}
+
+.report-table th,
+.report-table td {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+}
+
+/* =========================================================
+   60 FPS HIGH-PERFORMANCE MOBILE SCROLLING OPTIMIZATIONS
+   ========================================================= */
+
+/* Enable native inertial scrolling without blocking touch gestures */
+html, body, #root, #app-root-container {
+  -webkit-overflow-scrolling: touch;
+  touch-action: auto;
+  scroll-behavior: auto !important;
+}
+
+/* Card rendering containment for off-screen performance optimization */
+.service-list-card-item,
+.sales-list-card-item,
+.stock-list-card-item,
+.customer-list-card-item {
+  contain: layout paint;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 130px;
+}
+
+/* Optimize heavy multi-pass blur on mobile devices for smooth 60fps compositor scrolling */
+@media (max-width: 768px) {
+  .backdrop-blur-3xl,
+  .backdrop-blur-2xl {
+    backdrop-filter: blur(10px) saturate(135%) !important;
+    -webkit-backdrop-filter: blur(10px) saturate(135%) !important;
+  }
+  .backdrop-blur-xl {
+    backdrop-filter: blur(8px) saturate(130%) !important;
+    -webkit-backdrop-filter: blur(8px) saturate(130%) !important;
+  }
+}
+
+
+
+
+
+
+
+
